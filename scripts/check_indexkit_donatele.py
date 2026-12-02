@@ -81,8 +81,19 @@ def main():
 
     # Scan every served HTML and JSON file for any accidental reference to the five controls.
     # The exact control URLs remain outside this public repository; their hashes are enough
-    # for catching direct Naver links in output. Static RSS remains ntelecom59 until a later
-    # separately reviewed phase.
+    # for catching direct Naver links in output. The separate donatele RSS list
+    # must not expose any of the 10 experiment URLs or the 3 independent pilot URLs.
+    rss_files = {"index.html", "blog/index.html", "data/naver-blog-posts.json"}
+    rss_data = json.loads((ROOT / "data/naver-blog-posts.json").read_text(encoding="utf-8"))
+    assert rss_data["blog"] == "https://m.blog.naver.com/donatele"
+    assert rss_data["feed"] == "https://rss.blog.naver.com/donatele.xml"
+    rss_urls = {item["url"] for item in rss_data["posts"]}
+    assert len(rss_urls) == len(rss_data["posts"]) <= 60
+    assert all(normalized_blog_url(url) == url for url in rss_urls)
+    assert not (rss_urls & (set(urls) | set(pilot)))
+    assert not ({digest(url) for url in rss_urls} & controls)
+    for name in rss_files:
+        assert "ntelecom59" not in (ROOT / name).read_text(encoding="utf-8"), name
     scanned, donatele = 0, set()
     for file in ROOT.rglob("*"):
         if not file.is_file() or file.suffix.lower() not in {".html", ".json", ".xml"}:
@@ -96,10 +107,12 @@ def main():
             if normalized:
                 donatele.add(normalized)
                 assert digest(normalized) not in controls, f"CONTROL LINK LEAKED: {file}"
+                if normalized in rss_urls:
+                    assert file.relative_to(ROOT).as_posix() in rss_files, f"RSS URL outside designated files: {file}"
                 if normalized in pilot:
                     rel = file.relative_to(ROOT).as_posix()
                     assert rel == pilot[normalized], f"Pilot URL outside designated page: {file}"
-    permitted = set(urls) | set(pilot)
+    permitted = set(urls) | set(pilot) | rss_urls
     assert donatele == permitted, f"Unexpected or missing donatele URL: {donatele ^ permitted}"
     print(f"IndexKit C PASS: 5 treatment links / 5 hashed controls / {scanned} HTML-JSON-XML files scanned")
     print("Baseline Google index status: unverified (never infer no-index from missing public search result).")

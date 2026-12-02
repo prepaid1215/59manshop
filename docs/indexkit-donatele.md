@@ -39,3 +39,10 @@
 ## 후속 실험
 
 IndexKit 5:5 평가가 끝난 뒤 키자드형 글별 독립 안내 페이지를 별도 실험으로 검토합니다. 이 단계에서는 독립 페이지를 추가하지 않습니다.
+
+## 2026-12-02: RSS separation (new phase)
+
+- Owner requested `59만모바일.com (preplan.site) ↔ ntelecom59` and `59man.shop ↔ donatele`.
+- Remove ntelecom59 from this site's RSS script, state and static HTML; switch to donatele. Existing history remains in Git.
+- Exclude all 5 hashed controls, 5 treatment URLs and 3 exclusive independent guide sources from general RSS output; retain original IndexKit and guide pages. Check isolation before every RSS deployment. Do not publish the full upstream RSS as an HTML alternate feed.
+- 2026-12-02 is a new RSS configuration phase, not the original experiment start. Potential indirect discovery via links and site changes remains a confound; do not pool results as unchanged conditions.

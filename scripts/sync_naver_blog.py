@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Sync ntelecom59's public Naver RSS into crawlable static links on 59man.shop.
+"""Sync donatele's public Naver RSS into crawlable static links on 59man.shop.
 
 The feed contains external blog URLs: those URLs never enter 59man.shop's sitemap.
 Uses Python's standard library; safe to run repeatedly and from GitHub Actions.
 """
 import email.utils
 import html
+import hashlib
 import json
 import os
 import re
@@ -19,14 +20,31 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-FEED_URL = "https://rss.blog.naver.com/ntelecom59.xml"
-BLOG_HOME = "https://m.blog.naver.com/ntelecom59"
+FEED_URL = "https://rss.blog.naver.com/donatele.xml"
+BLOG_HOME = "https://m.blog.naver.com/donatele"
 STATE = ROOT / "data/naver-blog-posts.json"
 HOME = ROOT / "index.html"
 LIST = ROOT / "blog/index.html"
 SITEMAP = ROOT / "sitemap.xml"
 TZ = ZoneInfo("Asia/Seoul")
 MAX_ITEMS = 60
+EXPERIMENT = ROOT / "data/indexkit-donatele-treatment.json"
+# Independent guide sources stay exclusive to their original guide pages.
+PILOT_URLS = {
+    "https://m.blog.naver.com/donatele/224461969164",
+    "https://m.blog.naver.com/donatele/224455417391",
+    "https://m.blog.naver.com/donatele/224461955165",
+}
+
+def experiment_exclusions():
+    data = json.loads(EXPERIMENT.read_text(encoding="utf-8"))
+    if data["targetBlog"] != "donatele" or len(data["controlUrlSha256"]) != 5 or len(data["treatment"]) != 5:
+        raise ValueError("Invalid IndexKit experiment exclusions")
+    controls = set(data["controlUrlSha256"])
+    if len(controls) != 5 or not all(re.fullmatch(r"[0-9a-f]{64}", x) for x in controls):
+        raise ValueError("Invalid IndexKit control hashes")
+    return controls | {hashlib.sha256(x.encode("utf-8")).hexdigest() for x in PILOT_URLS | {item["url"] for item in data["treatment"]}}
+
 
 def permitted_url(value):
     """Avoid including unrelated, redirected, or potentially unsafe feed URLs."""
@@ -35,12 +53,12 @@ def permitted_url(value):
         if u.scheme not in ("http", "https") or u.hostname not in ("blog.naver.com", "m.blog.naver.com"):
             return None
         path = u.path.rstrip("/")
-        if re.fullmatch(r"/ntelecom59/\d+", path):
+        if re.fullmatch(r"/donatele/\d+", path):
             return "https://m.blog.naver.com" + path
         if path == "/PostView.naver":
             q = urllib.parse.parse_qs(u.query)
-            if q.get("blogId") == ["ntelecom59"] and re.fullmatch(r"\d+", (q.get("logNo") or [""])[0]):
-                return "https://m.blog.naver.com/ntelecom59/" + q["logNo"][0]
+            if q.get("blogId") == ["donatele"] and re.fullmatch(r"\d+", (q.get("logNo") or [""])[0]):
+                return "https://m.blog.naver.com/donatele/" + q["logNo"][0]
     except (ValueError, AttributeError):
         pass
     return None
@@ -80,7 +98,7 @@ def fetch_entries():
                         pass
                 entries.append({"title": title, "url": url, "date": date})
             if not entries:
-                raise ValueError("No valid posts for the ntelecom59 blog were found in RSS")
+                raise ValueError("No valid posts for the donatele blog were found in RSS")
             return entries
         except Exception as error:
             last_error = error
@@ -133,6 +151,7 @@ def main():
         print(f"::warning::Naver RSS was not accessible; existing page links preserved. {error}", file=sys.stderr)
         return 0
 
+    blocked = experiment_exclusions()
     old = []
     if STATE.exists():
         old = json.loads(STATE.read_text(encoding="utf-8")).get("posts", [])
@@ -141,7 +160,7 @@ def main():
     for item in fresh + old:
         url = permitted_url(item.get("url", ""))
         title = " ".join(str(item.get("title", "")).split())[:145]
-        if not url or not title or url in seen:
+        if not url or not title or url in seen or hashlib.sha256(url.encode("utf-8")).hexdigest() in blocked:
             continue
         seen.add(url)
         merged.append({"title": title, "url": url, "date": str(item.get("date", ""))[:10]})
