@@ -22,7 +22,7 @@
 :root{
   --ink:#101935; --ink2:#3a4363; --mute:#6b7391; --line:#e3e6ef; --bg:#f5f6fa; --card:#fff;
   --brand:#175CD3; --brand-soft:#e8f0fc; --hot:#ff4d2e;
-  --kt:#e4002b; --lg:#e6007e; --kakao:#fee500; --ok:#12a36b;
+  --kt:#e4002b; --lg:#7444c6; --kakao:#fee500; --ok:#12a36b;
   --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -31,12 +31,14 @@ body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Ne
 a{color:inherit}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .wrap{max-width:480px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid #84adff;outline-offset:3px}
+.reset{display:block;margin:12px auto 0;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 
 /* top */
 .top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:30}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
 .logo{font-weight:800;font-size:18px;letter-spacing:-.3px;text-decoration:none;display:flex;align-items:center;gap:8px}
-.logo b{background:var(--brand);border-radius:8px;padding:1px 7px;font-size:15px}
+.logo img{width:28px;height:28px;flex:none}
 .logo small{font-weight:500;font-size:11px;opacity:.6}
 .progress{height:4px;background:rgba(255,255,255,.12)}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),#5b8fe6);transition:width .35s}
@@ -225,7 +227,7 @@ body.net-kt span[data-net=kt], body.net-lg span[data-net=lg], body.net-none span
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/"><b>59</b>59만모바일 <small>앤텔레콤 공식파트너</small></a>
+    <a class="logo" href="/"><img src="/img/icons/brand-mark.svg" width="28" height="28" alt="">59만모바일 <small>앤텔레콤 공식파트너</small></a>
     <span class="count" id="count">0 / 8 완료</span>
   </div>
   <div class="progress"><i id="bar"></i></div>
@@ -459,6 +461,7 @@ body.net-kt span[data-net=kt], body.net-lg span[data-net=lg], body.net-none span
       </div>
       <div class="step-f"><button class="done-btn">완료</button><button class="stuck-btn">💬 막혔어요</button></div>
     </article>
+    <button class="reset" id="reset" type="button">처음부터 다시 하기 (체크 모두 지우기)</button>
   </section>
 
   <section id="faq">
@@ -571,12 +574,20 @@ body.net-kt span[data-net=kt], body.net-lg span[data-net=lg], body.net-none span
     });
     st.querySelector('.stuck-btn').addEventListener('click',function(){
       var msg='[59만모바일 셀프개통] STEP '+id+' ('+st.dataset.title+')에서 막혔어요.'+(state.sim?' 유심: '+SIMNAME[state.sim]+'.':'')+' 오류 문구: ';
-      var w=window.open(KAKAO,'_blank');
       function done(ok){toast(ok?'질문이 복사됐어요. 카톡 창에 붙여넣기 하세요':'카톡 창에 "STEP '+id+'에서 막혔어요"라고 보내 주세요');}
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(function(){done(true);},function(){done(false);});}
-      else{done(false);}
+      // 복사를 먼저 시작해야 함: 새 창이 열려 이 페이지가 포커스를 잃으면 브라우저가 복사를 거부할 수 있음
+      var copying=null;
+      try{if(navigator.clipboard&&navigator.clipboard.writeText)copying=navigator.clipboard.writeText(msg);}catch(e){}
+      if(copying){copying.then(function(){done(true);},function(){done(false);});}else{done(false);}
+      var w=window.open(KAKAO,'_blank');
       if(!w){location.href=KAKAO;}
     });
+  });
+
+  document.getElementById('reset').addEventListener('click',function(){
+    state.done=[];save();render();
+    document.getElementById('steps').scrollIntoView({behavior:'smooth',block:'start'});
+    toast('체크를 모두 지웠어요');
   });
 
   // 유심번호 확인기 (전송 없음)
@@ -607,15 +618,21 @@ body.net-kt span[data-net=kt], body.net-lg span[data-net=lg], body.net-none span
   lm.addEventListener('input',lgCheck);ls.addEventListener('input',lgCheck);
 
   // 지금 접수 가능한지 (한국시간 기준)
+  // 번호이동은 공휴일 접수 불가. 대체공휴일·임시공휴일(선거일 등)은 운영자가 확인해서 추가해 주세요.
+  var HOLIDAYS=['2026-12-25',
+    '2027-01-01','2027-02-05','2027-02-06','2027-02-07','2027-02-08','2027-03-01','2027-05-05','2027-05-13',
+    '2027-06-06','2027-08-15','2027-08-16','2027-09-14','2027-09-15','2027-09-16','2027-10-03','2027-10-04',
+    '2027-10-09','2027-10-11','2027-12-25','2027-12-27'];
   function hours(){
     var p={};
-    try{new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',hour12:false,weekday:'short',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});}catch(e){return;}
+    try{new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});}catch(e){return;}
     var m=(+p.hour%24)*60+(+p.minute),wd=p.weekday;
     function set(id,on,txt){var el=document.getElementById(id);el.className='pill '+(on?'on':'off');el.textContent=txt;}
     var newOn=m>=480&&m<1310;
     set('st-new',newOn,newOn?'지금 접수 가능':'접수 시간 아님');
-    var mnpOn=wd!=='Sun'&&m>=600&&m<1190;
-    set('st-mnp',mnpOn,mnpOn?'지금 접수 가능':'접수 시간 아님');
+    var ymd=p.year+'-'+p.month+'-'+p.day,hol=HOLIDAYS.indexOf(ymd)>-1;
+    var mnpOn=!hol&&wd!=='Sun'&&m>=600&&m<1190;
+    set('st-mnp',mnpOn,mnpOn?'지금 접수 가능':(hol?'공휴일 접수 불가':'접수 시간 아님'));
   }
   hours();setInterval(hours,60000);
 
