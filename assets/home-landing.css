@@ -316,3 +316,5 @@
 @media(max-width:360px){.home .journey-list{grid-template-columns:1fr}}
 .home .landing-more-information .landing-blog{margin:12px 14px 16px}
 .home .landing-more-information .home-representative{margin:0 auto 16px}
+.home .landing-intents .landing-intent-inline{margin-top:4px}
+.home .journey-after-list li:last-child{background:#fff8ed;border-color:#f5dfba}
