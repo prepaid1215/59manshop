@@ -338,3 +338,5 @@
 .home .first-cost table{font-size:12px}
 .home .first-cost td b{color:#175cd3}
 .home .first-cost-note{font-size:11px;line-height:1.6;color:#667085;margin:6px 0 0}
+.home .first-cost th,.home .first-cost td{padding:10px 7px}
+.home .first-cost td:nth-child(3),.home .first-cost td:nth-child(4),.home .first-cost th{white-space:nowrap}
