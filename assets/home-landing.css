@@ -318,3 +318,23 @@
 .home .landing-more-information .home-representative{margin:0 auto 16px}
 .home .landing-intents .landing-intent-inline{margin-top:4px}
 .home .journey-after-list li:last-child{background:#fff8ed;border-color:#f5dfba}
+
+/* 2026-12-12 decision info before the CTA (review feedback). */
+.home .sm-member-banner{display:none}
+.home .hero-decide{margin:0 0 14px;padding:4px 14px;border:1px solid #d6e3f5;border-radius:12px;background:#fff}
+.home .hero-decide>div{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:8px 0;border-top:1px solid #eef3fa}
+.home .hero-decide>div:first-child{border-top:0}
+.home .hero-decide dt{font-size:12px;font-weight:800;color:#175cd3}
+.home .hero-decide dd{margin:0;font-size:13px;line-height:1.55;color:#24344d}
+.home .hero-decide dd a{font-size:12px;font-weight:700;color:#1756b5;white-space:nowrap}
+.home .hero-next{font-size:11.5px;line-height:1.6;color:#5c6b82;margin:8px 2px 0}
+.home .hero-trust{font-size:11.5px;color:#41546f;margin:4px 2px 0}
+.home .hero-trust a{color:#1756b5;font-weight:700}
+.home .self-check{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
+.home .self-check li{margin:0;padding:10px 12px;border-radius:10px;background:#f5f8fd;font-size:12.5px;line-height:1.6;color:#41546f}
+.home .self-check b{display:block;color:#14223b;font-size:13px}
+.home .first-cost{margin:16px 0 6px}
+.home .first-cost h3{font-size:16px;margin:0 0 6px}
+.home .first-cost table{font-size:12px}
+.home .first-cost td b{color:#175cd3}
+.home .first-cost-note{font-size:11px;line-height:1.6;color:#667085;margin:6px 0 0}
