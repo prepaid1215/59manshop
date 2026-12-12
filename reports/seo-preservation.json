@@ -1,8 +1,393 @@
 {
-  "base": "727568f5f479a1b719adb231e3d22b09401f6a9a",
-  "pages": 55,
+  "base": "89402311d4d0416dd30e46b8609dd11a88b16211",
+  "pages": 173,
   "failures": [],
   "results": [
+    {
+      "file": "after-application/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "auth-popup-blocked/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "background-data-usage/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "billing-statement/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "block-mobile-data/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "blog-guide/daiso-purple-sim/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "blog-guide/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "blog-guide/kt-396-vs-459-data/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "blog-guide/lg-onechip-number/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "blog/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "call-waiting/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "cancel-service/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "carrier-store/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "change-device/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "change-phone-number/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "change-plan/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "change-subscriber-name/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "check-account-info/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "customer-center-hours/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "data-after/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "device-switch-cost/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "dual-sim-default/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "esim-eid-imei/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "esim-install-internet/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "extra-calls/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "face-auth-skip/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "face-vs-simple-auth/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/after-application/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/background-data-usage/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/billing-statement/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/block-mobile-data/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/call-waiting/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/cancel-service/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/carrier-store/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/change-device/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/change-phone-number/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/change-plan/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/change-subscriber-name/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/check-account-info/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/customer-center-hours/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/data-after/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/device-switch-cost/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/extra-calls/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/face-auth-skip/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/face-vs-simple-auth/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/find-missing-phone/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/hotspot-tethering/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/kt-public-wifi/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/lg-prepaid-extra-charge/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/lg-prepaid-international-call/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/lg-public-wifi/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/lg-ringback-melody/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/midmonth-plan-change/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/minor-signup/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/msafer-join-notice/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/new-or-port/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/other-carrier-phone/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/pause-prepaid-service/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/port-old-carrier-cancellation/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/postpaid-other-carrier-arrears/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/prepaid-charge/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/prepaid-micropayments/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/receiving-suspended/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/roaming-overseas/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/self-activation-eligibility/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/sim-compatibility/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/sim-not-detected/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/sim-only-activation/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/transit-card-nfc/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/unlimited-calls-limit/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/usim-number/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/verify-carrier-option/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/video-call-overage-text/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/web-vs-app/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "faq/what-is-mvno/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "find-missing-phone/index.html",
+      "passed": true,
+      "issues": []
+    },
     {
       "file": "guide/activation/index.html",
       "passed": true,
@@ -49,7 +434,22 @@
       "issues": []
     },
     {
+      "file": "hotspot-tethering/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
       "file": "index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "indexkit/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "kt-public-wifi/index.html",
       "passed": true,
       "issues": []
     },
@@ -69,12 +469,177 @@
       "issues": []
     },
     {
+      "file": "lg-onechip-start/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "lg-prepaid-extra-charge/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "lg-prepaid-international-call/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "lg-public-wifi/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "lg-ringback-melody/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "lg-모두의원칩-셀프개통/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
       "file": "lg-원칩-개통/index.html",
       "passed": true,
       "issues": []
     },
     {
       "file": "lg-원칩/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "l망-2-5gb-요금제/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "l망-464-요금제/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "midmonth-plan-change/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "minor-signup/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "mobile-data-only-failure/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "msafer-join-notice/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "msafer-signup-block/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "new-or-port/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "other-carrier-phone/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "pause-prepaid-service/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "port-old-carrier-cancellation/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "postpaid-other-carrier-arrears/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "prepaid-charge/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "prepaid-micropayments/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "receiving-suspended/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "roaming-overseas/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "self-activation-eligibility/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "sim-compatibility/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "sim-not-detected/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "sim-only-activation/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "sim-pin-puk/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "tablet-2893496/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "tools/photo-manager/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "transit-card-nfc/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "unknown-caller-silenced/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "unlimited-calls-limit/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "usim-number/index.html",
       "passed": true,
       "issues": []
     },
@@ -110,6 +675,31 @@
     },
     {
       "file": "v4-1/topic/weekend-activation/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "verification-sms-missing/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "verify-carrier-option/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "video-call-overage-text/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "web-vs-app/index.html",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "file": "what-is-mvno/index.html",
       "passed": true,
       "issues": []
     },
