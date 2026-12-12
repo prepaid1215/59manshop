@@ -10,8 +10,10 @@
   var consent='unset';
   try{consent=localStorage.getItem(KEY)||'unset'}catch(e){}
   function slot(a){
-    if(a.matches('.bottom-bar-main'))return 'sticky';
-    if(a.matches('.landing-primary-cta,.hero-cta'))return 'hero';
+    if(a.matches('.bottom-bar-main,.bottom-bar-sub,.bar a'))return 'sticky';
+    if(a.matches('.landing-primary-cta,.hero-cta,.landing-secondary-cta')||a.closest('.hero-trust'))return 'hero';
+    if(a.matches('[data-go]'))return 'selfopen_top';
+    if(a.closest('.end'))return 'selfopen_end';
     if(a.matches('.nav-apply,.menu-cta'))return 'menu';
     if(a.matches('.landing-plan-cta'))return 'plan';
     if(a.closest('.sm-final'))return 'summary';
@@ -45,11 +47,45 @@
       return u.protocol==='https:'&&u.hostname==='pf.kakao.com'&&u.pathname.replace(/\/$/,'')==='/_akxmKn/chat';
     }catch(e){return false}
   }
+  function send(name,dl,props){
+    if(consent==='no')return;
+    window.dataLayer=window.dataLayer||[];
+    dl.event=name;window.dataLayer.push(dl);
+    analyticsEvent(name,props);
+  }
+  function isPlatform(a){
+    try{var u=new URL(a.getAttribute('href'),location.href);return u.protocol==='https:'&&/(^|\.)n-telecom\.co\.kr$/.test(u.hostname)&&/\/open\//.test(u.pathname);}catch(e){return false}
+  }
   function onLink(e){
-    var a=e.target&&e.target.closest&&e.target.closest('a[href]');
+    var t=e.target&&e.target.closest&&e.target;
+    // selfopen '막혔어요' buttons open Kakao via script, not a link.
+    var stuck=t&&t.closest('.stuck-btn');
+    if(stuck){
+      var st=stuck.closest('[data-step]');var step=st?st.getAttribute('data-step'):'';
+      send('mm59_contact_click',{mm_channel:'kakao',mm_origin_path:currentPath,mm_placement:'stuck_step_'+step},{channel:'kakao',source_path:currentPath,placement:'stuck_step_'+step});
+      return;
+    }
+    var a=t&&t.closest('a[href]');
     if(!a)return;
-    var u=getActivationUrl(a);
+    // Home "지금 어디까지 오셨나요?" stage buttons (in-page).
+    if(a.matches('.journey-stage')){
+      var n=(a.querySelector('.journey-num')||{}).textContent||'';
+      send('mm59_journey_click',{mm_stage:n,mm_origin_path:currentPath},{stage:n,target:a.getAttribute('href'),source_path:currentPath});
+      return;
+    }
     var place=slot(a);
+    if(/^tel:/i.test(a.getAttribute('href'))){
+      send('mm59_contact_click',{mm_channel:'phone',mm_origin_path:currentPath,mm_placement:place},{channel:'phone',source_path:currentPath,placement:place});
+      return;
+    }
+    // Direct links to the 앤텔레콤 N플랫폼 application (selfopen). URL is never modified.
+    if(isPlatform(a)){
+      var net=/\/kt\//.test(a.getAttribute('href'))?'kt':'lg';
+      send('mm59_outbound_click',{mm_source:'59man_'+(currentPath.replace(/^\/+|\.html$|\/+$/g,'')||'home')+'_'+place,mm_origin_path:currentPath,mm_placement:place,mm_destination_type:'nplatform_'+net},
+        {source_code:'59man_'+place,source_path:currentPath,placement:place,destination_type:'nplatform_'+net});
+      return;
+    }
+    var u=getActivationUrl(a);
     if(!u){
       if(isKakaoChat(a)){
         if(consent!=='no'){
