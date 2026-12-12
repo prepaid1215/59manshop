@@ -239,3 +239,33 @@
 .home .landing-tablet-entry-copy small{font-size:10px;line-height:1.45;font-weight:500;color:#e4efff}
 .home .landing-tablet-entry-arrow{font-size:19px;font-weight:600;flex:0 0 auto;line-height:1}
 @media(max-width:370px){.home .landing-tablet-entry-copy strong{font-size:12px}.home .landing-tablet-entry-copy small{font-size:9.5px}}
+
+/* 2026-12-12 owner request: the full-bleed dark blue hero felt heavy on first visit.
+   Light hero (white to pale brand blue), dark readable text, brand blue kept for the one primary action.
+   CSS only: copy, links, URLs and CTA destinations are unchanged. */
+.home .landing-hero{background:linear-gradient(180deg,#eef5ff 0%,#f7faff 55%,#fff 100%)!important;border-bottom:1px solid #e3ebf6!important}
+.home .landing-hero::before{border-color:#175cd31a;box-shadow:0 0 0 47px #175cd308,0 0 0 96px #175cd305}
+.home .landing-hero .home-hero-kicker{color:#175cd3!important}
+.home .landing-hero h1{color:#14223b!important}
+.home .landing-hero-accent{color:#175cd3!important}
+.home .landing-hero .home-hero-sub{color:#4a5a72!important;font-size:14px}
+.home .landing-hero .home-start h2{color:#14223b}
+.home .landing-hero .home-start nav a{border-color:#d3e2f6;color:#1756b5}
+.home .landing-primary-cta{background:#175cd3!important;color:#fff!important;box-shadow:0 6px 16px #175cd333!important}
+.home .landing-primary-cta:hover{background:#1249a8!important}
+.home .landing-hero #nt-library input{border:1.5px solid #c9dbf3;background:#fff}
+.home .landing-hero #nt-library input:focus{border-color:#175cd3;outline:3px solid #d4e4ff}
+.home .landing-hero #nt-library details{border-color:#dbe6f4}
+.home .landing-hero #nt-library .nt-source{color:#1756b5}
+.home .landing-hero-points>span{background:#fff;border:1px solid #d8e6fb;color:#41546f}
+.home .landing-hero-points>span:before{color:#175cd3}
+.home .landing-tablet-entry{background:#fff;border:1px solid #d3e2f6;color:#14223b!important}
+.home .landing-tablet-entry:hover{background:#f3f8ff;border-color:#a9c7f2}
+.home .landing-tablet-entry:focus-visible{outline:3px solid #84adff}
+.home .landing-tablet-entry-copy strong{color:#14223b}
+.home .landing-tablet-entry-copy small{color:#5c6b82}
+.home .landing-tablet-entry-arrow{color:#175cd3}
+.home .landing-secondary-cta{color:#1756b5!important}
+.home .landing-secondary-cta:hover{color:#1249a8!important}
+.home .landing-faq-jump{color:#1756b5}
+.home .landing-hero-notice{color:#667085}

@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon.ico">
 <meta property="og:image" content="https://www.59man.shop/img/cover-02-activation-steps-mobile.jpg">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "쓰던 번호 그대로 옮기고 싶어요 (번호이동)", "acceptedAnswer": {"@type": "Answer", "text": "번호이동은 기존 통신사 상태와 사전동의 확인이 필요해서 신규가입과 순서가 달라요. 시작 전에 카카오톡 상담으로 먼저 확인해 주세요. 접수는 월~토 10:00~19:50(공휴일 제외)입니다."}}, {"@type": "Question", "name": "간편인증서가 없어요 / 외국인이에요", "acceptedAnswer": {"@type": "Answer", "text": "인증서가 없거나 외국인이시면 셀프개통 대신 다른 방법이 필요할 수 있어요. 카카오톡으로 상황을 알려 주시면 가능한 방법을 안내해 드려요."}}, {"@type": "Question", "name": "다이소 유심으로 번호이동도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "다이소 유심은 LG망 신규가입용으로 안내하고 있어요. 번호이동을 원하시면 먼저 상담으로 확인해 주세요."}}, {"@type": "Question", "name": "신청 중에 오류가 났어요", "acceptedAnswer": {"@type": "Answer", "text": "유심과 통신망이 맞는지, 입력한 정보가 신분증과 같은지 먼저 확인하세요. 그래도 안 되면 해당 단계의 💬 막혔어요 버튼을 누르세요. 몇 단계에서 막혔는지 자동으로 복사되니 카톡 창에 붙여넣고 오류 화면 캡처와 함께 보내 주시면 됩니다."}}, {"@type": "Question", "name": "미납 · 정지 상태인데 개통되나요?", "acceptedAnswer": {"@type": "Answer", "text": "상태에 따라 다르니 신청 전에 확인해 보세요."}}, {"@type": "Question", "name": "개통 후 바꾸고 싶은 게 있어요", "acceptedAnswer": {"@type": "Answer", "text": "요금제, 휴대폰, 번호 등은 개통 후에도 바꿀 수 있어요."}}, {"@type": "Question", "name": "본인인증 정보는 어디에 입력하나요?", "acceptedAnswer": {"@type": "Answer", "text": "본인인증과 개인정보 입력은 공식 개통 화면(N플랫폼)에서만 하세요. 카톡이나 문자로 주민번호 전체, 인증번호, 비밀번호를 보내 달라고 하지 않습니다."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://www.59man.shop/"}, {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://www.59man.shop/guide/"}, {"@type": "ListItem", "position": 3, "name": "셀프개통 따라하기", "item": "https://www.59man.shop/selfopen.html"}]}]</script>
-<meta name="theme-color" content="#101935">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -35,22 +35,22 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .reset{display:block;margin:12px auto 0;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 
 /* top */
-.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:30}
+.top{background:#fff;color:var(--ink);position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
 .logo{font-weight:800;font-size:18px;letter-spacing:-.3px;text-decoration:none;display:flex;align-items:center;gap:8px}
 .logo img{width:28px;height:28px;flex:none}
-.logo small{font-weight:500;font-size:11px;opacity:.6}
-.progress{height:4px;background:rgba(255,255,255,.12)}
+.logo small{font-weight:500;font-size:11px;color:var(--mute)}
+.progress{height:4px;background:var(--brand-soft)}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),#5b8fe6);transition:width .35s}
-.top .count{font-size:12.5px;font-weight:600;opacity:.85}
+.top .count{font-size:12.5px;font-weight:700;color:var(--brand)}
 
 /* hero */
-.hero{background:var(--ink);color:#fff;padding:26px 0 30px;border-radius:0 0 28px 28px}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:#9cc0ff}
+.hero{background:linear-gradient(180deg,#eef5ff 0%,#f7faff 70%,var(--bg) 100%);color:var(--ink);padding:26px 0 26px;border-bottom:1px solid #e3ebf6}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--brand)}
 .hero h1{font-size:29px;line-height:1.3;letter-spacing:-.6px;margin:8px 0 10px}
-.hero h1 em{font-style:normal;color:#9cc0ff}
-.hero p{color:#c7cde3;font-size:15px}
-.status{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;font-size:13.5px;color:#dfe4f5}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{color:var(--ink2);font-size:15px}
+.status{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;color:var(--ink2)}
 .status .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .status .row+.row{margin-top:6px}
 .pill{font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
@@ -195,12 +195,12 @@ details p{padding:0 0 15px;font-size:14px;color:var(--ink2)}
 details p a{font-weight:600}
 
 /* end */
-.end{margin-top:30px;background:var(--ink);color:#fff;border-radius:24px;padding:26px 20px;text-align:center}
+.end{margin-top:30px;background:var(--brand-soft);color:var(--ink);border:1px solid #d3e2f6;border-radius:24px;padding:26px 20px;text-align:center}
 .end h2{font-size:21px;letter-spacing:-.4px}
-.end p{color:#c7cde3;font-size:14px;margin:6px 0 16px}
+.end p{color:var(--ink2);font-size:14px;margin:6px 0 16px}
 .end .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .end .k{background:var(--kakao);color:#3a1d1d}
-.end .t{background:rgba(255,255,255,.12)}
+.end .t{background:#fff;color:var(--brand);border:1px solid #c9dbf3}
 
 footer{padding:28px 0 10px;font-size:12px;color:var(--mute);line-height:1.8}
 footer b{color:var(--ink2)}
@@ -237,12 +237,12 @@ body.net-kt span[data-net=kt], body.net-lg span[data-net=lg], body.net-none span
   <div class="wrap">
     <div class="eyebrow">SELF OPEN GUIDE</div>
     <h1>이 페이지 보면서<br><em>8단계만 따라 하세요</em></h1>
-    <p>앱 설치 없이 휴대폰으로 신청해요. 단계마다 <b style="color:#fff">어디를 누르는지</b> 표시해 두었고, 막히면 그 자리에서 바로 카톡으로 물어보시면 됩니다.</p>
+    <p>앱 설치 없이 휴대폰으로 신청해요. 단계마다 <b style="color:var(--ink)">어디를 누르는지</b> 표시해 두었고, 막히면 그 자리에서 바로 카톡으로 물어보시면 됩니다.</p>
     <div class="status">
       <div class="row"><span>신규가입 · 매일 08:00~21:50</span><span class="pill" id="st-new">확인 중</span></div>
       <div class="row"><span>번호이동 · 월~토 10:00~19:50 <small style="opacity:.7">(공휴일 제외)</small></span><span class="pill" id="st-mnp">확인 중</span></div>
     </div>
-    <a href="/v4-1/topic/weekend-activation/" style="display:inline-block;margin-top:10px;font-size:13px;color:#9cc0ff;font-weight:600">주말 · 밤에도 개통되나요? →</a>
+    <a href="/v4-1/topic/weekend-activation/" style="display:inline-block;margin-top:10px;font-size:13px;color:var(--brand);font-weight:600">주말 · 밤에도 개통되나요? →</a>
   </div>
 </div>
 
