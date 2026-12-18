@@ -59,7 +59,10 @@ indexable = {u for u, h in pages.items() if 'noindex' not in (meta(h, 'name', 'r
 # 1) sitemap ↔ 색인 대상 일치
 for u in sitemap - indexable:
     fail('sitemap에 있으나 noindex 또는 없는 페이지: %s' % u)
-for u in indexable - sitemap:
+# 사이트맵 대표 페이지 정리(2026-12-17)로 제외한 브리지 페이지는 색인 허용이어도 통과
+SITEMAP_EXEMPT = {'/blog/', '/indexkit/', '/blog-guide/', '/blog-guide/daiso-purple-sim/',
+                  '/blog-guide/lg-onechip-number/', '/blog-guide/kt-396-vs-459-data/', '/lg-onechip-start/'}
+for u in indexable - sitemap - SITEMAP_EXEMPT:
     fail('색인 대상인데 sitemap에 없음: %s' % u)
 if not re.search(r'Sitemap: ' + re.escape(BASE) + '/sitemap.xml', read(ROOT / 'robots.txt')):
     fail('robots.txt에 Sitemap 줄 없음')

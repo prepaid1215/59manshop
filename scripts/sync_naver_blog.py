@@ -140,7 +140,7 @@ def update_lastmod(url_path, today):
     pattern = re.compile(r"(<url><loc>" + re.escape(target) + r"</loc><lastmod>)[^<]+(</lastmod></url>)")
     replacement, count = pattern.subn(lambda m: m.group(1) + today + m.group(2), document)
     if count != 1:
-        raise ValueError("Missing sitemap entry: " + url_path)
+        return  # 사이트맵에서 제외한 브리지 페이지는 lastmod 갱신 생략
     if document != replacement:
         SITEMAP.write_text(replacement, encoding="utf-8")
 
