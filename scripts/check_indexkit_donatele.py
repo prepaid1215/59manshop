@@ -59,7 +59,8 @@ def main():
     assert set(normalized_blog_url(l["href"]) for l in links) == set(urls)
     assert all("nofollow" not in l.get("rel", "").split() for l in links)
     assert "index,follow" in page and 'rel="canonical" href="https://www.59man.shop/indexkit/"' in page
-    assert '/indexkit/' in home and 'https://www.59man.shop/indexkit/' in sitemap
+    # 2026-12-17 사이트맵 대표 페이지 정리로 /indexkit/는 사이트맵에서 제외됨 (홈 링크는 유지)
+    assert '/indexkit/' in home and 'https://www.59man.shop/indexkit/' not in sitemap
     assert "blog.naver.com/donatele" not in sitemap
 
     for item in treatments:

@@ -33,7 +33,10 @@ class SitemapAutomationTests(unittest.TestCase):
     def test_published_targets_are_in_local_sitemap(self):
         items = gsc.parse_sitemap((gsc.ROOT / "sitemap.xml").read_bytes())
         self.assertGreaterEqual(len(items), 35)
-        self.assertTrue(all(gsc.ORIGIN + path in items for path in gsc.PRIORITY))
+        # 2026-12-17 사이트맵 대표 페이지 정리로 제외한 브리지 페이지는 우선순위 검사에서도 제외
+        exempt = {"/blog-guide/daiso-purple-sim/", "/blog-guide/lg-onechip-number/",
+                  "/blog-guide/kt-396-vs-459-data/"}
+        self.assertTrue(all(gsc.ORIGIN + path in items for path in gsc.PRIORITY if path not in exempt))
 
     def test_missing_lastmod_not_allowed(self):
         xml = ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
