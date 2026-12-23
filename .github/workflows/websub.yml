@@ -1,0 +1,66 @@
+name: Publish 59man.shop RSS updates to WebSub
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - blog-guide/rss.xml
+      - .github/workflows/websub.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: websub-main
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      FEED_URL: https://www.59man.shop/blog-guide/rss.xml
+      HUB_URL: https://pubsubhubbub.appspot.com/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate the RSS topic and hub
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+
+          channel = ET.parse("blog-guide/rss.xml").getroot().find("channel")
+          links = {
+              (link.get("rel"), link.get("href"))
+              for link in channel.findall("{http://www.w3.org/2005/Atom}link")
+          }
+          assert ("self", os.environ["FEED_URL"]) in links, "RSS topic URL is missing"
+          assert ("hub", os.environ["HUB_URL"]) in links, "WebSub hub URL is missing"
+          PY
+      - name: Notify the hub after the new feed goes live
+        run: |
+          live_feed="$(mktemp)"
+          trap 'rm -f "$live_feed"' EXIT
+
+          for attempt in {1..24}; do
+            if curl --fail --silent --show-error --max-time 10 \
+                --header 'Cache-Control: no-cache' \
+                --output "$live_feed" "$FEED_URL" &&
+                cmp --silent blog-guide/rss.xml "$live_feed"; then
+              status="$(curl --fail-with-body --silent --show-error --max-time 20 \
+                --retry 2 --retry-max-time 50 --output /dev/null --write-out '%{http_code}' \
+                --data-urlencode 'hub.mode=publish' \
+                --data-urlencode "hub.url=$FEED_URL" "$HUB_URL")"
+              case "$status" in
+                2??) echo "WebSub hub accepted $FEED_URL (HTTP $status)." ;;
+                *) echo "::error::WebSub hub returned HTTP $status."; exit 1 ;;
+              esac
+              exit 0
+            fi
+            if [ "$attempt" -lt 24 ]; then sleep 15; fi
+          done
+
+          echo "::error::The live feed did not match the feed for this run."
+          exit 1

@@ -6,6 +6,7 @@
 <description>네이버 donatele 블로그의 공개 주제와 연결되는 별도 실용 안내 글 3편입니다. 외부 네이버 원문은 각 상세페이지에서 연결됩니다.</description>
 <language>ko</language>
 <atom:link href="https://www.59man.shop/blog-guide/rss.xml" rel="self" type="application/rss+xml"/>
+<atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
 <item>
 <title>다이소 보라색 유심, LG 선불폰 개통 전 호환 제품부터 확인하세요</title>
 <link>https://www.59man.shop/blog-guide/daiso-purple-sim/</link>
