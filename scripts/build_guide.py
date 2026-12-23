@@ -28,7 +28,10 @@ BULB = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="curr
 def category_art(key):
     if key == 'all':
         return '<span class="gh-all-icon"><svg viewBox="0 0 28 28" width="28" height="28" fill="currentColor" aria-hidden="true"><rect width="11" height="11" rx="3"/><rect x="16" width="11" height="11" rx="3"/><rect y="16" width="11" height="11" rx="3"/><rect x="16" y="16" width="11" height="11" rx="3"/></svg></span>'
-    return art_img(illustration(key),64,eager=True)
+    source = illustration(key)
+    compact = source.removesuffix('.webp') + '-168.webp'
+    candidates = f' srcset="{compact} 168w, {source} 512w" sizes="56px"'
+    return art_img(source, 64, eager=True).replace(' width=', candidates + ' width=', 1)
 
 
 def render():
