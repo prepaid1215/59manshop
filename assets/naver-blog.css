@@ -19,6 +19,7 @@
 .naver-blog-page .blog-heading p:not(.blog-kicker){font-size:14px;line-height:1.8;color:#52667f;margin:0}
 .naver-blog-page .blog-source-link{margin-top:19px;display:inline-flex;gap:15px;align-items:center;padding:12px 15px;background:#175cd3;color:#fff!important;border-radius:10px;text-decoration:none!important;font-size:13px;font-weight:800}
 .naver-blog-page .blog-list-section{padding:25px 24px;background:#fff;border:1px solid #e1e8f2;border-radius:18px}
+.naver-blog-page .blog-list-section+.blog-list-section{margin-top:22px}
 .naver-blog-page .blog-list-heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .naver-blog-page .blog-list-heading h2{font-size:21px;letter-spacing:-.03em;margin:0 0 11px}
 .naver-blog-page .blog-list-heading span{font-size:12px;color:#758397}
